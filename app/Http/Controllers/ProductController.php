@@ -26,7 +26,7 @@ class ProductController extends Controller
     }
 
     public function addProduct(){
-        return view('pages.product.addProduct');
+        return view('pages.product.addproduct');
     }
 
     public function store(Request $request){
@@ -78,9 +78,9 @@ class ProductController extends Controller
         // Mengambil satu data produk berdasarkan ID
         $data_product = Product::findOrFail($id);
 
-        return view('pages.product.editProduct', [
-            'updated_produk' => $data_product,
-        ]);
+        return view('pages.product.editproduct', [
+        'updated_produk' => $data_product,
+    ]);
     }
 
     public function update($id, Request $request)
