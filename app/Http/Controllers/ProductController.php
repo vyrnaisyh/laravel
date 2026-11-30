@@ -17,7 +17,7 @@ class ProductController extends Controller
         ];
 
         //kita gunakan Eloquent ORM (Model Product dari Modul 8)
-        $data_product = Product::orderBy('id_product', 'desc')->paginate(10); //query data produk, 10 data per halaman, data terbaru di atas
+        $data_product = Product::orderBy('id_product', 'desc')->paginate(5); //query data produk, 10 data per halaman, data terbaru di atas
         
         return view('pages.product.show', [
             'data_toko'=> $data_toko,
@@ -62,4 +62,65 @@ class ProductController extends Controller
         //kita akan memberikan pesan ketika data berhasil di inputkan
         return redirect('/product')->with('message','Data Berhasil Ditambahkan');
     }
+
+    public function show($id)
+    {
+        // Menampilkan detail produk berdasarkan ID
+        $produk_detail = Product::findOrFail($id);
+
+        return view('pages.product.detail', [
+            'detail_produk' => $produk_detail
+        ]);
+    }
+
+    public function edit($id)
+    {
+        // Mengambil satu data produk berdasarkan ID
+        $data_product = Product::findOrFail($id);
+
+        return view('pages.product.editProduct', [
+            'updated_produk' => $data_product,
+        ]);
+    }
+
+    public function update($id, Request $request)
+    {
+        // Validasi data yang diinputkan pada form edit
+        $request->validate([
+            'name_product' => 'required|min:4|max:20',
+            'stock_product' => 'required|integer|min:0',
+            'price_product' => 'required|integer|min:0',
+            'desc_product' => 'required',
+        ], [
+            'name_product.min' => 'Nama produk minimal 4 karakter.',
+            'name_product.max' => 'Nama produk maksimal 20 karakter.',
+            'name_product.required' => 'Nama produk wajib diisi.',
+            'stock_product.required' => 'Stok produk wajib diisi.',
+            'stock_product.integer' => 'Stok produk harus berupa angka bulat.',
+            'stock_product.min' => 'Stok produk tidak boleh kurang dari 0.',
+            'price_product.required' => 'Harga produk wajib diisi.',
+            'price_product.integer' => 'Harga produk harus berupa angka bulat.',
+            'price_product.min' => 'Harga produk tidak boleh kurang dari 0.',
+            'desc_product.required' => 'Deskripsi produk wajib diisi.',
+        ]);
+
+        // Memperbarui data produk
+        Product::findOrFail($id)->update([
+            'name_product' => $request->name_product,
+            'stock_product' => $request->stock_product,
+            'price_product' => $request->price_product,
+            'desc_product' => $request->desc_product,
+        ]);
+
+        return redirect('/product')->with('message', 'Data Berhasil Diupdate');
+    }
+
+    public function destroy($id)
+    {
+        // Menghapus data produk berdasarkan ID
+        Product::findOrFail($id)->delete();
+
+        return redirect('/product')->with('message', 'Data Berhasil Dihapus');
+    }
+
 }
