@@ -39,6 +39,11 @@
                     <td>{{ $item->description }}</td>
 
                     <td>
+                        <!-- <a href="{{ route('category.show', $item->id_category) }}"
+                        class="btn btn-info">
+                            Detail
+                        </a> -->
+
                         <button type="button" class="btn btn-warning">
                             Edit
                         </button>
